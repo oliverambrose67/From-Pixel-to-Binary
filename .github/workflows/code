@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel to Binary: A Digital Poster</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* This CSS rule is crucial for making pixel art look sharp and not blurry */
+        .pixel-art {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            border: 4px solid #4a5568; /* gray-700 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-4 md:p-10">
+
+    <div class="max-w-6xl mx-auto bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Header Section -->
+        <header class="p-6 md:p-10 bg-gray-900 border-b-4 border-blue-500">
+            <h1 class="text-3xl md:text-5xl font-black text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                From Pixel to Binary
+            </h1>
+            <p class="text-center text-lg md:text-xl text-gray-400 mt-2">
+                Deconstructing a Single Pixel from Your Art
+            </p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 md:p-10">
+
+            <!-- Column 1: The Artworks -->
+            <section class="space-y-8">
+                <h2 class="text-2xl font-bold text-white border-b-2 border-gray-700 pb-2">The Artworks</h2>
+                
+                <!-- Original Pixel Art -->
+                <div class="bg-gray-700 p-4 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold mb-3 text-cyan-400">Original Pixel Art</h3>
+                    <div class="flex justify-center items-center bg-gray-600 p-4 rounded">
+                        <!-- 
+                            Using the 'pixel-art.png' file you uploaded.
+                            The 'pixel-art' class ensures it stays crisp.
+                        -->
+                        <img src="blob:https://gemini.google.com/f2fc339a-6a7c-4abd-96d1-bc54f8e73605"
+                             onerror="this.src='https://placehold.co/256x256/374151/E0E7FF?text=Original+Art+Not+Found'; this.classList.remove('pixel-art');">
+                    </div>
+                </div>
+
+                <!-- AI Generated Pixel Art -->
+                <div class="bg-gray-700 p-4 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold mb-3 text-cyan-400">AI-Generated Version</h3>
+                    <div class="flex justify-center items-center bg-gray-600 p-4 rounded">
+                        <!-- Using the 'AI Shield Potion.webp' file you uploaded -->
+                        <img src="blob:https://gemini.google.com/8375f028-41ce-4484-93e3-2d88b77bba97"
+                             onerror="this.src='https://placehold.co/256x256/374151/E0E7FF?text=AI+Art+Not+Found';">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Column 2: The Breakdown -->
+            <section class="space-y-8">
+                <h2 class="text-2xl font-bold text-white border-b-2 border-gray-700 pb-2">The Breakdown</h2>
+
+                <!-- Focus Pixel & RGB -->
+                <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold mb-4 text-cyan-400">Focus Pixel & RGB Code</h3>
+                    <p class="text-gray-300 mb-4">
+                        We've selected one of the medium-blue pixels from your original art to analyze.
+                    </p>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <!-- The Pixel -->
+                        <div class="w-32 h-32 rounded-lg shadow-inner border-4 border-gray-500" 
+                             style="background-color: rgb(70, 130, 220);"
+                             title="A large square representing the single 'focus pixel'">
+                        </div>
+                        <!-- The Code -->
+                        <div class="text-left">
+                            <p class="text-2xl font-bold">RGB Value:</p>
+                            <p class="font-mono text-xl md:text-2xl tracking-wide">(70, 130, 220)</p>
+                            <div class="mt-4 space-y-1 text-lg">
+                                <p><span class="font-bold text-red-400">R:</span> 70</p>
+                                <p><span class="font-bold text-green-400">G:</span> 130</p>
+                                <p><span class="font-bold text-blue-400">B:</span> 220</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Binary Conversion -->
+                <div class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-lg font-semibold mb-4 text-cyan-400">Binary Conversion (8-Bit)</h3>
+                    <p class="text-gray-300 mb-6">
+                        Each RGB value (0-255) is stored as an 8-bit binary number.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Helper function to render binary bits -->
+                        <script>
+                            function renderBinary(binaryString) {
+                                return binaryString.split('').map(bit => 
+                                    `<span class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 bg-gray-800 rounded shadow-inner ${bit === '1' ? 'text-white font-bold' : 'text-gray-500'}">${bit}</span>`
+                                ).join('');
+                            }
+                        </script>
+
+                        <!-- RED -->
+                        <div class="p-4 rounded-lg border-2 border-red-500/50 bg-red-900/20">
+                            <p class="text-2xl font-bold mb-3"><span class="text-red-400">RED: 70</span></p>
+                            <div class="flex justify-between gap-1 font-mono text-lg" id="binary-r"></div>
+                        </div>
+                        
+                        <!-- GREEN -->
+                        <div class="p-4 rounded-lg border-2 border-green-500/50 bg-green-900/20">
+                            <p class="text-2xl font-bold mb-3"><span class="text-green-400">GREEN: 130</span></p>
+                            <div class="flex justify-between gap-1 font-mono text-lg" id="binary-g"></div>
+                        </div>
+                        
+                        <!-- BLUE -->
+                        <div class="p-4 rounded-lg border-2 border-blue-500/50 bg-blue-900/20">
+                            <p class="text-2xl font-bold mb-3"><span class="text-blue-400">BLUE: 220</span></p>
+                            <div class="flex justify-between gap-1 font-mono text-lg" id="binary-b"></div>
+                        </div>
+                        
+                        <!-- Script to populate the binary boxes -->
+                        <script>
+                            document.getElementById('binary-r').innerHTML = renderBinary('01000110');
+                            document.getElementById('binary-g').innerHTML = renderBinary('10000010');
+                            document.getElementById('binary-b').innerHTML = renderBinary('11011100');
+                        </script>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
